@@ -15,40 +15,45 @@ export function RoomList() {
   const { data, isLoading } = useRooms()
 
   return (
-    <Card>
+    <Card className="shadow-sm">
       <CardHeader>
-        <CardTitle>Salas recentes</CardTitle>
+        <CardTitle className="text-lg">Salas recentes</CardTitle>
         <CardDescription>
           Acesso rápido para as salas criadas recentemente
         </CardDescription>
       </CardHeader>
-      <CardContent className="felx flex-col gap-3">
+
+      <CardContent className="flex flex-col gap-3">
         {isLoading && (
           <p className="text-muted-foreground text-sm">Carregando salas...</p>
         )}
+
         {data?.map((room) => {
           return (
             <Link
-              className="flex items-center justify-between rounded-lg border p-3 hover:bg-accent/50"
+              className="group flex items-center justify-between rounded-xl border p-4 transition-all hover:border-primary/40 hover:bg-accent/40"
               key={room.id}
               to={`/room/${room.id}`}
             >
-              <div className="flex flex-1 flex-col gap-1">
-                <h3 className="font-medium">{room.name}</h3>
+              <div className="flex flex-col gap-2">
+                <h3 className="font-semibold leading-none transition-colors group-hover:text-primary">
+                  {room.name}
+                </h3>
 
                 <div className="flex items-center gap-2">
                   <Badge className="text-xs" variant="secondary">
                     {dayjs(room.createdAt).toNow()}
                   </Badge>
-                  <Badge className="text-xs" variant="secondary">
+
+                  <Badge className="text-xs" variant="outline">
                     {room.questionsCount} pergunta(s)
                   </Badge>
                 </div>
               </div>
 
-              <span className="flex items-center gap-1 text-sm">
+              <span className="flex items-center gap-1 font-medium text-muted-foreground text-sm transition-all group-hover:translate-x-1 group-hover:text-primary">
                 Entrar
-                <ArrowRight className="size-3" />
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
           )
