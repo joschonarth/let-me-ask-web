@@ -21,6 +21,10 @@
 
 ---
 
+<img width="1366" height="695" alt="screencapture-localhost-5173-2026-03-12-19_26_21" src="https://github.com/user-attachments/assets/73114b89-619a-4bc3-8405-86dfbffb59e0" />
+
+---
+
 ## 📃 Sobre
 
 O **let me ask** é uma aplicação web de perguntas e respostas voltada para aulas e transmissões ao vivo. O apresentador grava um áudio com o conteúdo da aula ou explicação, e os participantes podem fazer perguntas que são respondidas automaticamente pelo **Google Gemini** com base no que foi dito na gravação — evitando que dúvidas já abordadas no conteúdo precisem ser respondidas manualmente. Esse é o frontend que e construído com **React**, **Vite**, **Tailwind CSS** e **shadcn/ui**.
